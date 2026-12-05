@@ -7,6 +7,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-5.1-092E20?logo=django&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-CDN-06B6D4?logo=tailwindcss&logoColor=white)
+![Tabler Icons](https://img.shields.io/badge/Tabler_Icons-webfont-206BC4?logo=tabler&logoColor=white)
 ![Chart.js](https://img.shields.io/badge/Chart.js-4-FF6384?logo=chartdotjs&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 ![PythonAnywhere](https://img.shields.io/badge/Deploy-PythonAnywhere-1D9FD7?logo=python&logoColor=white)
@@ -22,11 +23,14 @@
 - **Pessoas:** cadastro com foto opcional e contagem de momentos por pessoa; clicar em uma pessoa filtra as anotações dela.
 - **Visão por dia:** todas as anotações de uma data, com opção de excluir as do dia (com confirmação).
 - **Feedback:** mensagens de sucesso e erro após cada ação.
+- **Visual:** paleta azul e roxa original do projeto, fundo com grade e gradiente, cards com a imagem de ondas e ícones do Tabler Icons.
 - **Tema claro e escuro:** segue o sistema e pode ser alternado no menu.
 - **Responsivo:** funciona bem no celular e no desktop.
-- **Dados de demonstração:** comando `seed_demo` que popula o diário com pessoas e momentos fictícios.
+- **Dados de demonstração:** comando `seed_demo` que popula o diário com 10 pessoas fictícias (com foto) e 48 momentos espalhados pelo último ano.
 
 ![Lista de anotações com busca e filtros](docs/anotacoes.png)
+
+![Pessoas com foto e contagem de momentos](docs/pessoas.png)
 
 ## Tecnologias
 
@@ -34,7 +38,7 @@
 | --- | --- |
 | Backend | Python 3.10+ e Django 5.1 |
 | Banco de dados | SQLite |
-| Interface | Templates do Django, Tailwind CSS (CDN), fontes Sora e Inter |
+| Interface | Templates do Django, Tailwind CSS (CDN), Tabler Icons, fontes Sora e Inter |
 | Gráficos | Chart.js 4 |
 | Arquivos estáticos | `collectstatic` + WhiteNoise / mapeamento estático do servidor |
 
@@ -58,7 +62,7 @@ Abra http://127.0.0.1:8000.
 
 > O `seed_demo` **apaga** as anotações, pessoas e tags existentes antes de criar os dados de exemplo. Opções: `--total 60` (quantidade de anotações) e `--seed 7` (outra combinação aleatória).
 
-O repositório já inclui um `db.sqlite3` com os dados de demonstração, então o projeto abre com conteúdo logo após o clone.
+O repositório já inclui um `db.sqlite3` com os dados de demonstração e as fotos das pessoas em `media/foto/demo/` (retratos de uso livre do [randomuser.me](https://randomuser.me)), então o projeto abre com conteúdo logo após o clone.
 
 ### Variáveis de ambiente
 
