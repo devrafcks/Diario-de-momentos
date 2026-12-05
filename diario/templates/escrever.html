@@ -1,93 +1,61 @@
 {% extends "base.html" %}
-{% load static %}
+
+{% block 'title' %}Escrever · Diário de Momentos{% endblock 'title' %}
 
 {% block 'body' %}
+<div class="mx-auto max-w-2xl">
+    <h1 class="font-display text-3xl font-semibold tracking-tight">Nova anotação</h1>
+    <p class="mt-1 text-sm text-muted dark:text-neutral-400">Conte o que aconteceu hoje. Só o título e o texto são obrigatórios.</p>
 
-<div class="bg-gray-100 min-h-screen relative isolate font-inter">
-    <svg class="absolute inset-0 -z-10 size-full stroke-slate-300/20 [mask-image:radial-gradient(100%_100%_at_top_right,white,transparent)]" aria-hidden="true">
-        <defs>
-            <pattern id="pattern-bg" width="200" height="200" x="50%" y="-1" patternUnits="userSpaceOnUse">
-            <path d="M.5 200V.5H200" fill="none" />
-            </pattern>
-        </defs>
-        <svg x="50%" y="-1" class="overflow-visible fill-slate-200">
-            <path d="M-200 0h201v201h-201Z M600 0h201v201h-201Z M-400 600h201v201h-201Z M200 800h201v201h-201Z" stroke-width="0" />
-        </svg>
-        <rect width="100%" height="100%" stroke-width="0" fill="url(#pattern-bg)" />
-    </svg>
-    <div class="absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80 pointer-events-none" aria-hidden="true">
-        <div class="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-blue-400 to-purple-400 opacity-30 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]" style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"></div>
-    </div>
-    <div class="max-w-7xl mx-auto py-12">
-        <div class="grid grid-cols-1 md:grid-cols-2 px-2 gap-6">
-            <div class="bg-white ring ring-1 ring-gray-200 rounded-md py-8 px-6 shadow-sm">
-                <form action="{% url 'escrever' %}" method="POST">
-                    {% csrf_token %}
-                    <h1 class="text-balance font-semibold tracking-tight text-gray-900 sm:text-4xl">Create your daily log</h1>
-                    <br>
-                    <div>
-                        <label class="block text-sm/6 font-medium text-gray-800">Title</label>
-                        <div class="mt-2">
-                        <input type="text" name="title" id="title" class="block w-full rounded-md bg-gray-100 px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-blue-500 sm:text-sm/6" placeholder="Enter title...">
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div class="mt-2">
-                                <label for="tags" class="block text-sm/6 font-medium text-gray-800 mt-2">Tags</label>
-                                <select multiple name="tags" id="tags" class="block w-full rounded-md bg-gray-100 px-3 py-3 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-blue-500 sm:text-sm/6">
-                                    <option value="Travel">Travel</option>
-                                    <option value="Work">Work</option>
-                                </select>
-                            </div>
-                            <div class="mt-2">
-                                <label for="people" class="block text-sm/6 font-medium text-gray-800 mt-2">People</label>
-                                <select multiple name="people" id="people" class="block w-full rounded-md bg-gray-100 px-3 py-3 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-blue-500 sm:text-sm/6">
-                                    {% for i in pessoas %}
-	                                    <option value="{{i.id}}">{{i.nome}}</option>
-                                    {% endfor %}
-                                </select>
-                            </div>
-                        </div>
-                        
-                        <div class="mt-2">
-                            <label for="text" class="block text-sm/6 font-medium text-gray-800 mt-2">Text</label>
-                            <textarea name="text" id="text" class="block w-full rounded-md bg-gray-100 px-3 py-3 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-blue-500 sm:text-sm/6"></textarea>
-                        </div>
-                    </div>
-                    <input type="submit" class="mt-6 w-full text-center rounded-md bg-blue-500 px-3.5 py-2.5 text-xl font-semibold text-white shadow-sm hover:bg-blue-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" value="Submit">
-                </form>
-            </div>
-            
-            <div>
-                <h1 class="text-balance text-2xl font-semibold tracking-tight text-gray-900">Review your memories</h1>
-                <div class="mt-2">
-                <input type="date" id="date" class="block w-full rounded-md bg-gray-100 px-3 py-1.5 text-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-blue-500 sm:text-sm/6" placeholder="Choose a date">
-                <br>
-                <a id="link" class="mt-6 rounded-md cursor-pointer bg-blue-500 px-3.5 py-2.5 text-2xl font-semibold text-white shadow-sm hover:bg-blue-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">Enter</a>
-            </div>
-            </div>
+    <form action="{% url 'escrever' %}" method="POST" class="mt-6 space-y-5 rounded-card bg-white p-6 ring-1 ring-black/5 dark:bg-surface dark:ring-white/10 sm:p-8">
+        {% csrf_token %}
+        <div>
+            <label for="title" class="text-sm font-medium">Título</label>
+            <input type="text" name="title" id="title" required maxlength="100" placeholder="Ex.: Café da manhã na praia" class="mt-2 h-12 w-full rounded-2xl border border-line bg-paper px-4 text-sm outline-none focus:border-ink focus:ring-4 focus:ring-lime/40 dark:border-edge dark:bg-night">
         </div>
-    </div>
+        <div>
+            <label for="text" class="text-sm font-medium">O que aconteceu?</label>
+            <textarea name="text" id="text" required rows="7" placeholder="Escreva com calma..." class="mt-2 w-full rounded-2xl border border-line bg-paper px-4 py-3 text-sm leading-relaxed outline-none focus:border-ink focus:ring-4 focus:ring-lime/40 dark:border-edge dark:bg-night"></textarea>
+        </div>
+        <div>
+            <label for="tags" class="text-sm font-medium">Tags <span class="font-normal text-muted dark:text-neutral-400">(separadas por vírgula)</span></label>
+            <input type="text" name="tags" id="tags" list="lista-tags" placeholder="família, viagem, trabalho" class="mt-2 h-12 w-full rounded-2xl border border-line bg-paper px-4 text-sm outline-none focus:border-ink focus:ring-4 focus:ring-lime/40 dark:border-edge dark:bg-night">
+            <datalist id="lista-tags">{% for t in tags %}<option value="{{ t.nome }}">{% endfor %}</datalist>
+            {% if tags %}<div class="mt-2 flex flex-wrap gap-1.5">{% for t in tags %}<button type="button" data-tag="{{ t.nome }}" class="rounded-full border border-line px-2.5 py-0.5 text-xs text-ink/70 hover:border-ink hover:bg-lime dark:border-edge dark:text-white/70 dark:hover:text-ink">#{{ t.nome }}</button>{% endfor %}</div>{% endif %}
+        </div>
+        <div>
+            <span class="text-sm font-medium">Quem estava com você?</span>
+            {% if pessoas %}
+            <div class="mt-2 flex flex-wrap gap-2">
+                {% for p in pessoas %}
+                <label class="cursor-pointer">
+                    <input type="checkbox" name="people" value="{{ p.id }}" class="peer sr-only">
+                    <span class="inline-flex items-center gap-2 rounded-full border border-line py-1 pl-1 pr-3 text-sm transition peer-checked:border-ink peer-checked:bg-lime peer-checked:text-ink dark:border-edge">
+                        {% if p.foto %}<img src="{{ p.foto.url }}" alt="" class="h-7 w-7 rounded-full object-cover">{% else %}<span class="grid h-7 w-7 place-items-center rounded-full bg-paper text-xs font-semibold dark:bg-night">{{ p.nome|first|upper }}</span>{% endif %}
+                        {{ p.nome }}
+                    </span>
+                </label>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="mt-2 text-sm text-muted dark:text-neutral-400">Nenhuma pessoa cadastrada. <a href="{% url 'cadastrar_pessoa' %}" class="font-medium text-ink underline decoration-lime decoration-2 underline-offset-4 dark:text-white">Cadastrar pessoa</a></p>
+            {% endif %}
+        </div>
+        <div class="flex justify-end gap-3 pt-2">
+            <a href="{% url 'entradas' %}" class="inline-flex h-12 items-center rounded-full px-5 text-sm font-medium text-muted hover:bg-paper dark:hover:bg-night">Cancelar</a>
+            <button class="h-12 rounded-full bg-ink px-6 text-sm font-semibold text-white transition hover:shadow-[0_0_0_4px_rgba(200,255,46,0.35)] dark:bg-white dark:text-ink">Salvar anotação</button>
+        </div>
+    </form>
 </div>
+{% endblock 'body' %}
 
+{% block 'scripts' %}
 <script>
-    const input = document.getElementById('date');
-    const link = document.getElementById('link');
-    
-    input.addEventListener('input', () => {
-        const data = input.value;
-        if (data) {
-            link.href = `/diario/dia?data=${data}`;
-        } else {
-            link.href = "#"; 
-        }
-    });
-
-    link.addEventListener('click', (e) => {
-        if (!input.value) {
-            e.preventDefault();
-            alert('Por favor, selecione uma data antes de continuar.');
-        }
-    });
+    document.querySelectorAll('[data-tag]').forEach(btn => btn.addEventListener('click', () => {
+        const input = document.getElementById('tags');
+        const atuais = input.value.split(',').map(t => t.trim()).filter(Boolean);
+        if (!atuais.includes(btn.dataset.tag)) atuais.push(btn.dataset.tag);
+        input.value = atuais.join(', ');
+    }));
 </script>
-
-{% endblock %}
+{% endblock 'scripts' %}
