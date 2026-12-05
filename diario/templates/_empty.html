@@ -1,0 +1,6 @@
+<div class="rounded-card border-2 border-dashed border-line px-6 py-16 text-center dark:border-edge">
+    <div class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-lime text-2xl">✎</div>
+    <h3 class="mt-5 font-display text-xl font-semibold text-ink dark:text-white">{{ titulo|default:"Nenhuma anotação ainda" }}</h3>
+    <p class="mx-auto mt-2 max-w-sm text-sm text-muted dark:text-neutral-400">{{ texto|default:"Comece registrando um momento do seu dia. Ele aparece aqui." }}</p>
+    <a href="{% url 'escrever' %}" class="mt-6 inline-flex h-11 items-center rounded-full bg-ink px-6 text-sm font-semibold text-white transition hover:shadow-[0_0_0_4px_rgba(200,255,46,0.35)] dark:bg-white dark:text-ink">Escrever agora</a>
+</div>

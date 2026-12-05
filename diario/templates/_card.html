@@ -1,0 +1,19 @@
+<article class="flex flex-col rounded-card bg-white p-6 ring-1 ring-black/5 transition hover:-translate-y-0.5 hover:shadow-[0_12px_40px_-20px_rgba(0,0,0,0.25)] dark:bg-surface dark:ring-white/10">
+    <div class="flex items-center justify-between gap-3 text-xs text-muted dark:text-neutral-400">
+        <a href="{% url 'dia' %}?data={{ d.create_at|date:'Y-m-d' }}" class="rounded-full bg-paper px-3 py-1 font-medium hover:bg-lime hover:text-ink dark:bg-night">{{ d.create_at|date:"d M Y" }}</a>
+        <span>{{ d.create_at|date:"H:i" }}</span>
+    </div>
+    <h3 class="mt-4 font-display text-lg font-semibold text-ink dark:text-white">{{ d.titulo }}</h3>
+    <p class="mt-2 flex-1 whitespace-pre-line text-sm leading-relaxed text-muted dark:text-neutral-400">{{ d.texto|truncatewords:40 }}</p>
+    <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-1.5">
+            {% for t in d.tags.all %}<a href="{% url 'entradas' %}?tag={{ t.nome|urlencode }}" class="rounded-full border border-line px-2.5 py-0.5 text-xs text-ink/70 hover:border-ink dark:border-edge dark:text-white/70">#{{ t.nome }}</a>{% endfor %}
+        </div>
+        <div class="flex -space-x-2">
+            {% for p in d.pessoas.all %}
+                {% if p.foto %}<img src="{{ p.foto.url }}" alt="{{ p.nome }}" title="{{ p.nome }}" class="h-8 w-8 rounded-full object-cover ring-2 ring-white dark:ring-surface">
+                {% else %}<span title="{{ p.nome }}" class="grid h-8 w-8 place-items-center rounded-full bg-lime text-xs font-semibold text-ink ring-2 ring-white dark:ring-surface">{{ p.nome|first|upper }}</span>{% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</article>
