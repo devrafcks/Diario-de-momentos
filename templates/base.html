@@ -1,53 +1,76 @@
-<!DOCTYPE html>
-<html lang="en">
+{% load static %}<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block 'title' %}{% endblock 'title' %}</title>
+    <title>{% block 'title' %}Diário de Momentos{% endblock 'title' %}</title>
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: {
+                fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'system-ui', 'sans-serif'] },
+                colors: { ink: '#000', lime: { DEFAULT: '#c8ff2e', strong: '#b4ec12' }, paper: '#f3f4f1', frame: '#f1f2ef', line: '#e2e4df', muted: '#5f635c', night: '#0a0a0a', surface: '#161616', edge: '#262626' },
+                borderRadius: { card: '28px' }
+            } }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
     {% block 'head' %}{% endblock 'head' %}
-    
 </head>
-<body>
-        <header class="bg-gray-900">
-            <nav class="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8" aria-label="Global">
-            <div class="flex lg:flex-1">
-                <a href="#" class="-m-1.5 p-1.5">
-                <span class="sr-only">Diário</span>
-                <img class="h-10 w-auto" src="" alt="">
-                </a>
-            </div>
-            <div class="flex lg:hidden">
-                <button type="button" class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-400">
-                <span class="sr-only">Open main menu</span>
-                <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-                </svg>
+<body class="min-h-screen flex flex-col bg-paper font-sans text-ink antialiased dark:bg-night dark:text-neutral-200">
+    {% with request.resolver_match.url_name as current %}
+    <header class="sticky top-0 z-30 px-3 pt-3 sm:px-6">
+        <nav class="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full bg-frame/85 p-1.5 pl-2 shadow-[0_1px_0_rgba(0,0,0,0.04)] ring-1 ring-black/5 backdrop-blur-xl dark:bg-surface/85 dark:ring-white/10">
+            <a href="{% url 'home' %}" class="group inline-flex h-11 items-center gap-2 rounded-full bg-ink px-4 font-display text-sm font-semibold text-white transition hover:shadow-[0_0_0_4px_rgba(200,255,46,0.35)]">
+                <span class="h-2.5 w-2.5 rounded-full bg-lime"></span>
+                <span>Diário<span class="hidden sm:inline"> de Momentos</span></span>
+            </a>
+            <div class="flex items-center gap-1 text-sm font-medium">
+                <a href="{% url 'home' %}" class="hidden rounded-full px-4 py-2 transition sm:inline-block {% if current == 'home' %}bg-white text-ink dark:bg-edge dark:text-white{% else %}text-ink/70 hover:bg-white hover:text-ink dark:text-white/70 dark:hover:bg-edge{% endif %}">Painel</a>
+                <a href="{% url 'entradas' %}" class="rounded-full px-4 py-2 transition {% if current == 'entradas' %}bg-white text-ink dark:bg-edge dark:text-white{% else %}text-ink/70 hover:bg-white hover:text-ink dark:text-white/70 dark:hover:bg-edge{% endif %}">Anotações</a>
+                <a href="{% url 'cadastrar_pessoa' %}" class="hidden rounded-full px-4 py-2 transition md:inline-block {% if current == 'cadastrar_pessoa' %}bg-white text-ink dark:bg-edge dark:text-white{% else %}text-ink/70 hover:bg-white hover:text-ink dark:text-white/70 dark:hover:bg-edge{% endif %}">Pessoas</a>
+                <button type="button" id="theme-toggle" class="grid h-10 w-10 place-items-center rounded-full text-ink/70 transition hover:bg-white dark:text-white/70 dark:hover:bg-edge" aria-label="Alternar tema">
+                    <span class="dark:hidden">🌙</span><span class="hidden dark:inline">☀️</span>
                 </button>
+                <a href="{% url 'escrever' %}" class="inline-flex h-11 items-center rounded-full bg-lime px-5 font-semibold text-ink transition hover:bg-lime-strong">Escrever</a>
             </div>
-        <div class="hidden lg:flex lg:gap-x-12">
-            <a href="{% url 'home' %}" class="text-sm/6 font-semibold text-white">Home</a>
-            <a href="{% url 'cadastrar_pessoa' %}" class="text-sm/6 font-semibold text-white">People</a>
-            <a href="{% url 'escrever' %}" class="text-sm/6 font-semibold text-white">Write</a>
-        </div>
-        <div class="hidden lg:flex lg:flex-1 lg:justify-end">
-            
-        </div>
         </nav>
-        
     </header>
+    {% endwith %}
 
-    <main>
+    {% if messages %}
+    <div class="mx-auto mt-4 w-full max-w-6xl space-y-2 px-4 sm:px-6">
+        {% for message in messages %}
+        <div class="flex items-start justify-between rounded-2xl border px-4 py-3 text-sm {% if message.tags == 'error' %}border-red-200 bg-red-50 text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200{% else %}border-line bg-white text-ink dark:border-edge dark:bg-surface dark:text-white{% endif %}" data-message>
+            <span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full {% if message.tags == 'error' %}bg-red-500{% else %}bg-lime-strong{% endif %}"></span>{{ message }}</span>
+            <button type="button" class="ml-4 opacity-60 hover:opacity-100" onclick="this.parentElement.remove()">✕</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
         {% block 'body' %}{% endblock 'body' %}
     </main>
 
-    <footer class="bg-gray-900 py-4">
-        <div class="text-center text-white">
-            <p>&copy; 2025 - <a href="https://github.com/devrafcks" target="_blank" class="text-blue-500 hover:underline">DevRafcks</a></p>
-        </div>
+    <footer class="py-8 text-center text-sm text-muted dark:text-neutral-500">
+        &copy; {% now "Y" %} · Feito por <a href="https://github.com/devrafcks" target="_blank" rel="noopener" class="font-medium text-ink underline decoration-lime decoration-2 underline-offset-4 dark:text-white">DevRafcks</a>
     </footer>
 
+    <script>
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            const dark = document.documentElement.classList.toggle('dark');
+            localStorage.theme = dark ? 'dark' : 'light';
+        });
+        setTimeout(() => document.querySelectorAll('[data-message]').forEach(el => el.remove()), 5000);
+    </script>
+    {% block 'scripts' %}{% endblock 'scripts' %}
 </body>
 </html>
