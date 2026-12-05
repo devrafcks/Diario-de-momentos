@@ -17,4 +17,7 @@ env/
 .DS_Store
 
 staticfiles/
-media/
+media/*
+!media/foto/
+media/foto/*
+!media/foto/demo/

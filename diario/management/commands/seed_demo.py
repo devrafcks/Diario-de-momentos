@@ -1,5 +1,8 @@
 import random
 from datetime import timedelta
+from pathlib import Path
+
+from django.conf import settings
 
 from django.core.management.base import BaseCommand
 from django.db import transaction
@@ -7,8 +10,12 @@ from django.utils import timezone
 
 from diario.models import Diario, Pessoa, Tag
 
-PESSOAS = ['Marina Duarte', 'Caio Albuquerque', 'Lívia Moretti', 'Otávio Rangel', 'Bianca Sales',
-           'Henrique Paiva', 'Júlia Fontana', 'Rafaela Cunha', 'Téo Barcellos', 'Dona Cida']
+# fotos de exemplo em media/foto/demo/ (retratos livres do randomuser.me)
+PESSOAS = [
+    ('Marina Duarte', 'marina'), ('Caio Albuquerque', 'caio'), ('Lívia Moretti', 'livia'),
+    ('Otávio Rangel', 'otavio'), ('Bianca Sales', 'bianca'), ('Henrique Paiva', 'henrique'),
+    ('Júlia Fontana', 'julia'), ('Rafaela Cunha', 'rafaela'), ('Téo Barcellos', 'teo'), ('Dona Cida', 'cida'),
+]
 
 MOMENTOS = [
     ('Café da manhã sem pressa', 'Acordei cedo, passei um café coado e fiquei na varanda vendo o bairro acordar. Pequenas manhãs assim fazem a semana inteira parecer mais leve.', ['rotina', 'gratidão']),
@@ -56,7 +63,12 @@ class Command(BaseCommand):
         Pessoa.objects.all().delete()
         Tag.objects.all().delete()
 
-        pessoas = [Pessoa.objects.create(nome=nome, foto='') for nome in PESSOAS]
+        pessoas = []
+        for nome, arquivo in PESSOAS:
+            foto = f'foto/demo/{arquivo}.jpg'
+            if not (Path(settings.MEDIA_ROOT) / foto).exists():
+                foto = ''
+            pessoas.append(Pessoa.objects.create(nome=nome, foto=foto))
         agora = timezone.localtime()
         total = options['total']
 
