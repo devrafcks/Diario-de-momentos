@@ -15,42 +15,52 @@
             darkMode: 'class',
             theme: { extend: {
                 fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'system-ui', 'sans-serif'] },
-                colors: { ink: '#000', lime: { DEFAULT: '#c8ff2e', strong: '#b4ec12' }, paper: '#f3f4f1', frame: '#f1f2ef', line: '#e2e4df', muted: '#5f635c', night: '#0a0a0a', surface: '#161616', edge: '#262626' },
-                borderRadius: { card: '28px' }
-            } }
+                colors: { ink: '#111827', paper: '#f3f4f6', frame: '#ffffff', line: '#e5e7eb', muted: '#4b5563', night: '#030712', surface: '#1f2937', edge: '#374151' },
+                            } }
         }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
     {% block 'head' %}{% endblock 'head' %}
 </head>
-<body class="min-h-screen flex flex-col bg-paper font-sans text-ink antialiased dark:bg-night dark:text-neutral-200">
+<body class="relative isolate min-h-screen flex flex-col bg-paper font-sans text-ink antialiased dark:bg-night dark:text-neutral-200">
     {% with request.resolver_match.url_name as current %}
-    <header class="sticky top-0 z-30 px-3 pt-3 sm:px-6">
-        <nav class="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full bg-frame/85 p-1.5 pl-2 shadow-[0_1px_0_rgba(0,0,0,0.04)] ring-1 ring-black/5 backdrop-blur-xl dark:bg-surface/85 dark:ring-white/10">
-            <a href="{% url 'home' %}" class="group inline-flex h-11 items-center gap-2 rounded-full bg-ink px-4 font-display text-sm font-semibold text-white transition hover:shadow-[0_0_0_4px_rgba(200,255,46,0.35)]">
-                <span class="h-2.5 w-2.5 rounded-full bg-lime"></span>
+    <header class="sticky top-0 z-30 bg-gray-900/95 backdrop-blur">
+        <nav class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+            <a href="{% url 'home' %}" class="inline-flex items-center gap-2 font-display text-base font-semibold text-white">
+                <span class="grid h-9 w-9 place-items-center rounded-md bg-gradient-to-tr from-blue-500 to-purple-500"><i class="ti ti-notebook text-lg"></i></span>
                 <span>Diário<span class="hidden sm:inline"> de Momentos</span></span>
             </a>
             <div class="flex items-center gap-1 text-sm font-medium">
-                <a href="{% url 'home' %}" class="hidden rounded-full px-4 py-2 transition sm:inline-block {% if current == 'home' %}bg-white text-ink dark:bg-edge dark:text-white{% else %}text-ink/70 hover:bg-white hover:text-ink dark:text-white/70 dark:hover:bg-edge{% endif %}">Painel</a>
-                <a href="{% url 'entradas' %}" class="rounded-full px-4 py-2 transition {% if current == 'entradas' %}bg-white text-ink dark:bg-edge dark:text-white{% else %}text-ink/70 hover:bg-white hover:text-ink dark:text-white/70 dark:hover:bg-edge{% endif %}">Anotações</a>
-                <a href="{% url 'cadastrar_pessoa' %}" class="hidden rounded-full px-4 py-2 transition md:inline-block {% if current == 'cadastrar_pessoa' %}bg-white text-ink dark:bg-edge dark:text-white{% else %}text-ink/70 hover:bg-white hover:text-ink dark:text-white/70 dark:hover:bg-edge{% endif %}">Pessoas</a>
-                <button type="button" id="theme-toggle" class="grid h-10 w-10 place-items-center rounded-full text-ink/70 transition hover:bg-white dark:text-white/70 dark:hover:bg-edge" aria-label="Alternar tema">
-                    <span class="dark:hidden">🌙</span><span class="hidden dark:inline">☀️</span>
+                <a href="{% url 'home' %}" class="hidden sm:inline-flex items-center gap-1.5 rounded-md px-3 py-2 transition {% if current == 'home' %}bg-white/10 text-white{% else %}text-gray-300 hover:bg-white/5 hover:text-white{% endif %}"><i class="ti ti-layout-dashboard text-base"></i>Painel</a>
+                <a href="{% url 'entradas' %}" class="inline-flex items-center gap-1.5 rounded-md px-3 py-2 transition {% if current == 'entradas' %}bg-white/10 text-white{% else %}text-gray-300 hover:bg-white/5 hover:text-white{% endif %}"><i class="ti ti-notes text-base"></i>Anotações</a>
+                <a href="{% url 'cadastrar_pessoa' %}" class="hidden md:inline-flex items-center gap-1.5 rounded-md px-3 py-2 transition {% if current == 'cadastrar_pessoa' %}bg-white/10 text-white{% else %}text-gray-300 hover:bg-white/5 hover:text-white{% endif %}"><i class="ti ti-users text-base"></i>Pessoas</a>
+                <button type="button" id="theme-toggle" class="grid h-10 w-10 place-items-center rounded-md text-gray-300 transition hover:bg-white/5 hover:text-white" aria-label="Alternar tema">
+                    <i class="ti ti-moon text-lg dark:hidden"></i><i class="ti ti-sun hidden text-lg dark:inline"></i>
                 </button>
-                <a href="{% url 'escrever' %}" class="inline-flex h-11 items-center rounded-full bg-lime px-5 font-semibold text-ink transition hover:bg-lime-strong">Escrever</a>
+                <a href="{% url 'escrever' %}" class="inline-flex h-10 items-center gap-1.5 rounded-md bg-blue-500 px-4 font-semibold text-white shadow-sm transition hover:bg-blue-400"><i class="ti ti-pencil-plus text-base"></i>Escrever</a>
             </div>
         </nav>
     </header>
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <svg class="absolute inset-0 size-full stroke-slate-300/30 dark:stroke-white/5 [mask-image:radial-gradient(100%_100%_at_top_right,white,transparent)]">
+            <defs><pattern id="pattern-bg" width="200" height="200" x="50%" y="-1" patternUnits="userSpaceOnUse"><path d="M.5 200V.5H200" fill="none" /></pattern></defs>
+            <svg x="50%" y="-1" class="overflow-visible fill-slate-200/60 dark:fill-white/[0.02]"><path d="M-200 0h201v201h-201Z M600 0h201v201h-201Z M-400 600h201v201h-201Z M200 800h201v201h-201Z" stroke-width="0" /></svg>
+            <rect width="100%" height="100%" stroke-width="0" fill="url(#pattern-bg)" />
+        </svg>
+        <div class="absolute inset-x-0 -top-40 transform-gpu overflow-hidden blur-3xl sm:-top-80">
+            <div class="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-blue-400 to-purple-400 opacity-30 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]" style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"></div>
+        </div>
+    </div>
     {% endwith %}
 
     {% if messages %}
     <div class="mx-auto mt-4 w-full max-w-6xl space-y-2 px-4 sm:px-6">
         {% for message in messages %}
-        <div class="flex items-start justify-between rounded-2xl border px-4 py-3 text-sm {% if message.tags == 'error' %}border-red-200 bg-red-50 text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200{% else %}border-line bg-white text-ink dark:border-edge dark:bg-surface dark:text-white{% endif %}" data-message>
-            <span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full {% if message.tags == 'error' %}bg-red-500{% else %}bg-lime-strong{% endif %}"></span>{{ message }}</span>
-            <button type="button" class="ml-4 opacity-60 hover:opacity-100" onclick="this.parentElement.remove()">✕</button>
+        <div class="flex items-start justify-between rounded-lg border px-4 py-3 text-sm {% if message.tags == 'error' %}border-red-200 bg-red-50 text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200{% else %}border-line bg-white text-ink dark:border-edge dark:bg-surface dark:text-white{% endif %}" data-message>
+            <span class="flex items-center gap-2"><i class="ti {% if message.tags == 'error' %}ti-alert-circle text-red-500{% else %}ti-circle-check text-blue-500{% endif %} text-lg"></i>{{ message }}</span>
+            <button type="button" class="ml-4 opacity-60 hover:opacity-100" onclick="this.parentElement.remove()"><i class="ti ti-x"></i></button>
         </div>
         {% endfor %}
     </div>
@@ -60,8 +70,8 @@
         {% block 'body' %}{% endblock 'body' %}
     </main>
 
-    <footer class="py-8 text-center text-sm text-muted dark:text-neutral-500">
-        &copy; {% now "Y" %} · Feito por <a href="https://github.com/devrafcks" target="_blank" rel="noopener" class="font-medium text-ink underline decoration-lime decoration-2 underline-offset-4 dark:text-white">DevRafcks</a>
+    <footer class="bg-gray-900 py-5 text-center text-sm text-gray-400">
+        &copy; {% now "Y" %} · Feito por <a href="https://github.com/devrafcks" target="_blank" rel="noopener" class="font-medium text-blue-400 hover:underline">DevRafcks</a>
     </footer>
 
     <script>

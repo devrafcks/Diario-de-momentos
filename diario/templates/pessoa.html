@@ -7,25 +7,25 @@
     <div>
         <h1 class="font-display text-3xl font-semibold tracking-tight">Pessoas</h1>
         <p class="mt-1 text-sm text-muted dark:text-neutral-400">Quem faz parte dos seus momentos.</p>
-        <form class="mt-6 space-y-5 rounded-card bg-white p-6 ring-1 ring-black/5 dark:bg-surface dark:ring-white/10" enctype="multipart/form-data" action="{% url 'cadastrar_pessoa' %}" method="POST">
+        <form class="mt-6 space-y-5 rounded-lg bg-white p-6 ring-1 ring-black/5 dark:bg-surface dark:ring-white/10" enctype="multipart/form-data" action="{% url 'cadastrar_pessoa' %}" method="POST">
             {% csrf_token %}
             <div>
                 <label for="name" class="text-sm font-medium">Nome</label>
-                <input type="text" name="name" id="name" required maxlength="100" placeholder="Ex.: Marina" class="mt-2 h-12 w-full rounded-2xl border border-line bg-paper px-4 text-sm outline-none focus:border-ink focus:ring-4 focus:ring-lime/40 dark:border-edge dark:bg-night">
+                <input type="text" name="name" id="name" required maxlength="100" placeholder="Ex.: Marina" class="mt-2 h-12 w-full rounded-lg border border-line bg-paper px-4 text-sm outline-none focus:border-ink focus:ring-4 focus:ring-blue-500/30 dark:border-edge dark:bg-night">
             </div>
             <div>
                 <label for="photo" class="text-sm font-medium">Foto <span class="font-normal text-muted dark:text-neutral-400">(opcional)</span></label>
-                <input type="file" name="photo" id="photo" accept="image/*" class="mt-2 block w-full text-sm text-muted file:mr-4 file:rounded-full file:border-0 file:bg-lime file:px-4 file:py-2 file:text-sm file:font-semibold file:text-ink hover:file:bg-lime-strong dark:text-neutral-400">
+                <input type="file" name="photo" id="photo" accept="image/*" class="mt-2 block w-full text-sm text-muted file:mr-4 file:rounded-full file:border-0 file:bg-blue-500 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-blue-500-strong dark:text-neutral-400">
             </div>
-            <button class="h-12 w-full rounded-full bg-ink text-sm font-semibold text-white transition hover:shadow-[0_0_0_4px_rgba(200,255,46,0.35)] dark:bg-white dark:text-ink">Adicionar pessoa</button>
+            <button class="h-12 w-full rounded-md bg-blue-500 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-400"><i class="ti ti-user-plus"></i> Adicionar pessoa</button>
         </form>
     </div>
     <div class="lg:pt-[4.5rem]">
         {% if pessoas %}
         <div class="grid gap-4 sm:grid-cols-2">
             {% for p in pessoas %}
-            <a href="{% url 'entradas' %}?pessoa={{ p.id }}" class="flex items-center gap-4 rounded-card bg-white p-4 ring-1 ring-black/5 transition hover:-translate-y-0.5 dark:bg-surface dark:ring-white/10">
-                {% if p.foto %}<img src="{{ p.foto.url }}" alt="" class="h-12 w-12 rounded-full object-cover">{% else %}<span class="grid h-12 w-12 place-items-center rounded-full bg-lime font-display font-semibold text-ink">{{ p.nome|first|upper }}</span>{% endif %}
+            <a href="{% url 'entradas' %}?pessoa={{ p.id }}" class="flex items-center gap-4 rounded-lg bg-white p-4 ring-1 ring-black/5 transition hover:-translate-y-0.5 dark:bg-surface dark:ring-white/10">
+                {% if p.foto %}<img src="{{ p.foto.url }}" alt="" class="h-12 w-12 rounded-md object-cover">{% else %}<span class="grid h-12 w-12 place-items-center rounded-md bg-blue-500 font-display font-semibold text-white">{{ p.nome|first|upper }}</span>{% endif %}
                 <div>
                     <p class="font-medium">{{ p.nome }}</p>
                     <p class="text-xs text-muted dark:text-neutral-400">{{ p.total }} momento{{ p.total|pluralize }}</p>
